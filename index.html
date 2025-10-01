@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>📊 Apresentação Executiva – Agosto/2025</title>
+<style>
+  :root{
+    --bg:#0b0e13;           /* fundo escuro elegante */
+    --panel:#121722;        /* cartões */
+    --muted:#a8b3c7;        /* textos secundários */
+    --text:#e6edf6;         /* textos principais */
+    --primary:#18b38a;      /* verde positivo */
+    --warn:#ffc857;         /* alerta */
+    --danger:#ff6b6b;       /* negativo */
+    --accent:#3a7bd5;       /* destaque neutro */
+    --grid:#233044;         /* linhas de grade */
+    --radius:18px;
+    --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    background: radial-gradient(1200px 600px at 15% -10%, #162034 0%, transparent 55%),
+                radial-gradient(1200px 700px at 110% -20%, #15263a 0%, transparent 45%),
+                var(--bg);
+    color:var(--text);
+    line-height:1.45;
+  }
+  .wrap{max-width:1200px;margin:32px auto;padding:0 20px}
+  header{
+    display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px
+  }
+  .title h1{font-size:clamp(22px,3.6vw,34px);margin:0}
+  .title p{margin:.25rem 0 0;color:var(--muted)}
+  .actions{display:flex;gap:10px}
+  .btn{background:linear-gradient(180deg, #20cba0, #17a681);border:none;color:#05251b;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer}
+  .btn.secondary{background:#1b2433;color:var(--muted);border:1px solid #2a3750}
+
+  .grid{
+    display:grid;gap:16px;
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .card{
+    grid-column: span 12;
+    background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)) , var(--panel);
+    border:1px solid #223047;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:18px;
+  }
+  .card h3{margin:0 0 8px;font-size:clamp(16px,2.6vw,20px)}
+  .card p.meta{margin:0 0 14px;color:var(--muted)}
+
+  /* KPI cards */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .kpi{background:#0f1420;border:1px solid #233148;border-radius:16px;padding:14px;position:relative;overflow:hidden}
+  .kpi small{color:var(--muted)}
+  .kpi .value{display:block;font-size:clamp(18px,3vw,26px);font-weight:800;margin-top:4px}
+  .trend{font-weight:700;padding:2px 8px;border-radius:999px;display:inline-block;margin-top:8px}
+  .up{background:rgba(24,179,138,.18);color:#36e0b5;border:1px solid rgba(24,179,138,.4)}
+  .down{background:rgba(255,107,107,.18);color:#ff9b9b;border:1px solid rgba(255,107,107,.4)}
+  .note{margin-top:10px;color:var(--muted);font-size:13.5px}
+
+  /* Vertical bar charts */
+  .vbars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+  .vbar{background:#0e1420;border:1px solid #223047;border-radius:14px;padding:14px}
+  .vbar .bars{height:180px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:end;border-left:1px dashed var(--grid);border-bottom:1px dashed var(--grid);padding:14px}
+  .bar{--h:75%;position:relative;height:var(--h);border-radius:10px 10px 4px 4px;display:flex;align-items:flex-end;justify-content:center}
+  .bar.jul{background:linear-gradient(180deg,#395e9e,#2d4e86)}
+  .bar.ago{background:linear-gradient(180deg,#20cba0,#17a681)}
+  .bar .label{position:absolute;bottom:calc(100% + 6px);font-size:12px;color:var(--muted)}
+  .bar .amount{position:absolute;bottom:6px;font-size:12px;color:#071b14;font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.25)}
+  .vbar footer{display:flex;gap:10px;justify-content:center;margin-top:10px;color:var(--muted);font-size:12.5px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .dot.j{background:#3965aa}
+  .dot.a{background:#18b38a}
+
+  /* Donuts */
+  .donuts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .donut{
+    background:#0e1420;border:1px solid #223047;border-radius:16px;padding:14px;display:flex;align-items:center;gap:14px
+  }
+  .ring{--p:50;--color:var(--primary);--bg:#1a2334;width:110px;height:110px;border-radius:50%;background:
+    conic-gradient(var(--color) calc(var(--p)*1%), var(--bg) 0);
+    position:relative;flex:0 0 auto
+  }
+  .ring::after{content:"";position:absolute;inset:12px;background:#0f1420;border-radius:50%;border:1px solid #1f2b41}
+  .ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800}
+
+  /* Butterfly cashflow */
+  .butterfly{background:#0e1420;border:1px solid #223047;border-radius:16px;padding:14px}
+  .axis{position:relative;height:6px;background:#1f2b41;border-radius:999px;margin:16px 0}
+  .left,.right{height:16px;border-radius:999px;position:relative}
+  .left{width:var(--left,60%);background:linear-gradient(90deg, #3a2941, #ff6b6b)}
+  .right{width:var(--right,100%);background:linear-gradient(90deg, #17a681, #20cba0)}
+  .row{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;margin:10px 0}
+  .row label{color:var(--muted)}
+
+  /* Insights list */
+  .bullets{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
+  .bullet{background:#0f1420;border:1px solid #233148;border-radius:12px;padding:12px}
+  .bullet strong{color:#d7e3f6}
+
+  /* Footer & print */
+  footer.page{display:flex;justify-content:space-between;color:var(--muted);margin-top:16px}
+  @media (max-width: 1024px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .vbars{grid-template-columns:1fr}
+    .donuts{grid-template-columns:1fr}
+    .bullets{grid-template-columns:1fr}
+  }
+  @media print{
+    :root{--bg:#fff;--panel:#fff;--text:#111;--grid:#d0d7e3}
+    body{background:#fff;color:#111}
+    .btn{display:none}
+    .card{box-shadow:none}
+    a[href]::after{content:" (" attr(href) ")";font-size:10px;color:#666}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>📊 Apresentação Executiva – Setembro/2025</h1>
+        <p>Visão consolidada de desempenho | Fonte: V3 & OMIE | Atualizado em 01/10/2025</p>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="window.print()">Imprimir / Salvar em PDF</button>
+        <button class="btn secondary" onclick="toggleNotas()">Mostrar/ocultar notas</button>
+      </div>
+    </header>
+
+    <!-- 1. Visão Geral -->
+    <section class="card" aria-labelledby="visao">
+      <h3 id="visao">1) Visão Geral</h3>
+      <div class="kpis" role="list">
+        <div class="kpi" role="listitem">
+          <small>Faturamento Bruto (V3)</small>
+          <span class="value">R$ 2.081.749,65</span>
+          <span class="trend up">+16,7% vs. Ago/25</span>
+          <div class="note">Setembro acelerou o crescimento, sustentado por mais UCs e maior consumo de energia limpa.</div>
+        </div>
+        <div class="kpi" role="listitem">
+          <small>Recebimento Bruto (OMIE)</small>
+          <span class="value">R$ 1.671.870,05</span>
+          <span class="trend up">+15,9% vs. Ago/25</span>
+          <div class="note">Recebimentos acompanharam o ritmo de vendas.</div>
+        </div>
+        <div class="kpi" role="listitem">
+          <small>Saídas Totais</small>
+          <span class="value">R$ 1.819.117,16</span>
+          <span class="trend up">+14,3% vs. Ago/25</span>
+          <div class="note">Crescimento de custos abaixo do avanço de receita.</div>
+        </div>
+        <div class="kpi" role="listitem">
+          <small>Saldo Financeiro</small>
+          <span class="value">R$ +89.374,65</span>
+          <span class="trend up">2º mês positivo</span>
+          <div class="note">Após a reversão de agosto, setembro manteve saldo positivo.</div>
+        </div>
+      </div>
+
+      <div class="vbars" aria-label="Comparativo Ago x Set">
+        <div class="vbar" aria-label="Faturamento Bruto">
+          <div class="bars" role="img" aria-describedby="ftt-desc">
+            <div class="bar jul" style="--h:85.67%"><span class="label">Ago</span><span class="amount">R$ 1.783.666</span></div>
+            <div class="bar ago" style="--h:100%"><span class="label">Set</span><span class="amount">R$ 2.081.750</span></div>
+          </div>
+          <footer id="ftt-desc"><span class="dot j"></span>Ago &nbsp; <span class="dot a"></span>Set &nbsp; <strong>Faturamento</strong></footer>
+        </div>
+        <div class="vbar" aria-label="Recebimento Bruto">
+          <div class="bars" role="img" aria-describedby="rec-desc">
+            <div class="bar jul" style="--h:86.29%"><span class="label">Ago</span><span class="amount">R$ 1.443.023</span></div>
+            <div class="bar ago" style="--h:100%"><span class="label">Set</span><span class="amount">R$ 1.671.870</span></div>
+          </div>
+          <footer id="rec-desc"><span class="dot j"></span>Ago &nbsp; <span class="dot a"></span>Set &nbsp; <strong>Recebimentos</strong></footer>
+        </div>
+        <div class="vbar" aria-label="Saídas Totais">
+          <div class="bars" role="img" aria-describedby="out-desc">
+            <div class="bar jul" style="--h:87.56%"><span class="label">Ago</span><span class="amount">R$ 1.592.195</span></div>
+            <div class="bar ago" style="--h:100%"><span class="label">Set</span><span class="amount">R$ 1.819.117</span></div>
+          </div>
+          <footer id="out-desc"><span class="dot j"></span>Ago &nbsp; <span class="dot a"></span>Set &nbsp; <strong>Saídas</strong></footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Unidades & Consumo -->
+    <section class="card" aria-labelledby="uc">
+      <h3 id="uc">2) Unidades Consumidoras & Consumo</h3>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi">
+          <small>Unidades Consumidoras</small>
+          <span class="value">1.801</span>
+          <span class="trend up">+7,0% vs. Ago/25</span>
+          <div class="note">Ago/25 = 1.683 UCs.</div>
+        </div>
+        <div class="kpi">
+          <small>Consumo de Energia Limpa</small>
+          <span class="value">1.584.401 kWh</span>
+          <span class="trend up">+14,3% vs. Ago/25</span>
+          <div class="note">Ago/25 = 1.386.673 kWh.</div>
+        </div>
+        <div class="kpi">
+          <small>Destaque – Autoconsumo</small>
+          <span class="value">1.560.359 kWh</span>
+          <span class="trend up">98,5% do consumo</span>
+          <div class="note">Autoconsumo segue como principal motor do crescimento.</div>
+        </div>
+      </div>
+
+      <div class="vbars" aria-label="UC & Consumo – Ago x Set">
+        <div class="vbar" aria-label="Unidades">
+          <div class="bars" role="img" aria-describedby="uc-desc">
+            <div class="bar jul" style="--h:93.45%"><span class="label">Ago</span><span class="amount">1.683</span></div>
+            <div class="bar ago" style="--h:100%"><span class="label">Set</span><span class="amount">1.801</span></div>
+          </div>
+          <footer id="uc-desc"><span class="dot j"></span>Ago &nbsp; <span class="dot a"></span>Set &nbsp; <strong>Unidades</strong></footer>
+        </div>
+        <div class="vbar" aria-label="Consumo">
+          <div class="bars" role="img" aria-describedby="kwh-desc">
+            <div class="bar jul" style="--h:87.56%"><span class="label">Ago</span><span class="amount">1.386.673</span></div>
+            <div class="bar ago" style="--h:100%"><span class="label">Set</span><span class="amount">1.584.401</span></div>
+          </div>
+          <footer id="kwh-desc"><span class="dot j"></span>Ago &nbsp; <span class="dot a"></span>Set &nbsp; <strong>kWh</strong></footer>
+        </div>
+        <div class="donut" aria-label="Autoconsumo vs Total">
+          <div class="ring" style="--p:98.5"><span><strong>98,5%</strong></span></div>
+          <div>
+            <strong>Autoconsumo</strong>
+            <p class="meta" style="margin:.25rem 0 0">1.560.359 kWh de 1.584.401 kWh</p>
+            <div class="note">Alta penetração no consumo total.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Rentabilidade -->
+    <section class="card" aria-labelledby="rentab">
+      <h3 id="rentab">3) Rentabilidade</h3>
+      <div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+        <div class="kpi"><small>Margem Bruta</small><span class="value">R$ 1.040.992,22</span><span class="trend up">+17,5% vs. Ago/25</span><div class="note">Avanço com escala e mix.</div></div>
+        <div class="kpi"><small>Margem Líquida</small><span class="value">R$ 613.658,46</span><span class="trend up">+6,0% vs. Ago/25</span><div class="note">Eficiência em expansão.</div></div>
+        <div class="kpi"><small>Margem de Contribuição</small><span class="value">R$ 414.848,86</span><span class="trend up">20% sobre faturamento</span><div class="note">Base para cobertura de fixos e lucro.</div></div>
+        <div class="kpi"><small>EBITDA</small><span class="value">R$ 130.686,80</span><span class="trend up">Positivo e consistente</span><div class="note">Leve redução vs. ago, ainda saudável.</div></div>
+      </div>
+      <div class="donuts" style="margin-top:14px">
+        <div class="donut" aria-label="Margem de Contribuição">
+          <div class="ring" style="--p:20"><span><strong>20%</strong></span></div>
+          <div>
+            <strong>Margem de Contribuição</strong>
+            <p class="meta" style="margin:.25rem 0 0">R$ 414.849 sobre R$ 2.081.750</p>
+            <div class="note">Melhora com ganho de escala e qualidade de receita.</div>
+          </div>
+        </div>
+        <div class="donut" aria-label="Vencidos / Faturamento" style="--accent:var(--warn)">
+          <div class="ring" style="--p:17.1; --color:var(--warn)"><span><strong>17,1%</strong></span></div>
+          <div>
+            <strong>Vencidos no mês vs Faturamento</strong>
+            <p class="meta" style="margin:.25rem 0 0">R$ 355.275,14 | Alta vs. ago</p>
+            <div class="note">Atenção à cobrança e renegociação.</div>
+          </div>
+        </div>
+        <div class="donut" aria-label="EBITDA">
+          <div class="ring" style="--p:32; --color:var(--accent)"><span><strong>R$ 131k</strong></span></div>
+          <div>
+            <strong>EBITDA (indicativo visual)</strong>
+            <p class="meta" style="margin:.25rem 0 0">Segue positivo em setembro</p>
+            <div class="note">Disciplina de custos preservada.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Fluxo de Caixa -->
+    <section class="card" aria-labelledby="cash">
+      <h3 id="cash">4) Fluxo de Caixa</h3>
+      <div class="butterfly">
+        <div class="row"><label>Operacional</label><div class="left" style="--left:66.00%" title="-R$ 147.247,11"></div></div>
+        <div class="axis" aria-hidden="true"></div>
+        <div class="row"><label>Total</label><div class="right" style="--right:0%" title="-R$ 454.747,11"></div></div>
+      </div>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
+        <div class="kpi"><small>Geração de Caixa Operacional</small><span class="value" style="color:var(--danger)">-R$ 147.247,11</span><span class="trend down">Leve melhora vs. Ago/25</span><div class="note">Operacional ainda pressionado.</div></div>
+        <div class="kpi"><small>Geração de Caixa Total</small><span class="value" style="color:var(--danger)">-R$ 454.747,11</span><span class="trend down">Reversão negativa</span><div class="note">Impactada por saídas financeiras.</div></div>
+        <div class="kpi"><small>Carry Over Pago</small><span class="value">R$ 450.342,90</span><span class="trend">-29,9% vs. Ago/25</span><div class="note">Gestão do passivo segue em ritmo relevante.</div></div>
+      </div>
+    </section>
+
+    <!-- 5. Posição de Vencidos -->
+    <section class="card" aria-labelledby="venc">
+      <h3 id="venc">5) Posição de Vencidos</h3>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi"><small>Vencido no fechamento</small><span class="value">R$ 355.275,14</span><span class="trend up" style="background:rgba(255,200,87,.18);color:#ffd27a;border-color:rgba(255,200,87,.45)">Alta vs. Ago/25</span><div class="note">Atenção à recuperação de crédito.</div></div>
+        <div class="kpi"><small>% do Faturamento do Mês</small><span class="value">17,1%</span><span class="trend" style="background:#2a2433;color:#c9b5ff;border:1px solid #493d68">↑ +1,8 p.p.</span><div class="note">Patamar elevado.</div></div>
+        <div class="kpi"><small>Vencido Acumulado 2025</small><span class="value" style="color:var(--warn)">R$ 910.881,29</span><span class="trend" style="background:#2a2433;color:#ffd27a;border:1px solid #493d68">Risco em alta</span><div class="note">Reforçar gestão de inadimplência.</div></div>
+      </div>
+    </section>
+
+    <!-- 6. Principais Insights -->
+    <section class="card" aria-labelledby="insights">
+      <h3 id="insights">6) Principais Insights</h3>
+      <div class="bullets">
+        <div class="bullet"><strong>Crescimento Acelerado:</strong> faturamento (+16,7%) e consumo (+14,3%) acima de agosto.</div>
+        <div class="bullet"><strong>Autoconsumo Dominante:</strong> 98,5% do consumo total, sustentando eficiência.</div>
+        <div class="bullet"><strong>Rentabilidade em Alta:</strong> MC em 20% do faturamento; margem bruta +17,5%.</div>
+        <div class="bullet"><strong>Caixa Pressionado:</strong> saída financeira elevou a queda do caixa total.</div>
+        <div class="bullet"><strong>Risco de Crédito:</strong> vencidos cresceram para 17,1% do faturamento do mês.</div>
+        <div class="bullet"><strong>Próximos Passos:</strong> reforçar cobrança/renegociação e calibrar desembolsos financeiros.</div>
+      </div>
+    </section>
+
+    <!-- 7. Conclusão -->
+    <section class="card" aria-labelledby="conclusao">
+      <h3 id="conclusao">7) Conclusão</h3>
+      <p style="margin:.25rem 0 0;color:#d7e3f6">Setembro consolidou a aceleração do crescimento e a melhora das margens, puxado por Autoconsumo. O foco deve ser inadimplência e disciplina de caixa operacional/financeiro nos próximos meses.</p>
+      <div class="note">Sugestão: intensificar régua de cobrança, renegociação com incentivo e planejamento de saídas financeiras.</div>
+      <footer class="page"><span>Preparado por: FP&A</span><span>Contato: financeiro@empresa.com</span></footer>
+    </section>
+  </div>
+
+<script>
+  function toggleNotas(){
+    document.querySelectorAll('.note').forEach(n=>{
+      const current = getComputedStyle(n).display;
+      n.style.display = current==='none' ? 'block' : 'none';
+    })
+  }
+</script>
+</body>
+</html>
